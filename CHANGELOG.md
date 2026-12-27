@@ -5,11 +5,11 @@ Notable changes between releases. Format roughly follows
 used during development is captured here so the README can stay focused
 on what the software does, not on what sprint shipped what.
 
-### v2.34.0 — A bank feed from LedgerSync, Form 941's tax by month, a Cash Flow statement that sets apart what moved no cash, and lists that keep their buttons in view
+### v2.34.0 — One balance wherever you read it, refunds and returned checks, a Sales Tax page, Form 1099-MISC, employee timesheets, real estate, and a bank feed from LedgerSync
 
 <!-- This section is the 2.34.0 release candidates' own: a change merged into release-candidate goes here until 2.34.0 ships. "### Unreleased" below holds main's fixes for the next 2.33.x, word for word as main has them, so merges from main land there without conflicts. -->
 
-Release candidate 1 (`v2.34.0-rc.1`) is a pre-release for trying the next version, not for keeping books on: the update check does not offer it, so try it on a copy of your company file or on the sample company. It carries everything in 2.33.5. It changes nothing in how a company file is stored, so a file it has opened still opens in 2.33.5; a later candidate may change that.
+Release candidate 2 (`v2.34.0-rc.2`) is a pre-release for trying the next version, not for keeping books on: the update check does not offer it, so try it on a copy of your company file or on the sample company. It carries everything in release candidate 1 and in 2.33.6. **It changes how a company file is stored: a file it has opened no longer opens in 2.33.6 or in release candidate 1**, so work on a copy, or make a backup before you open your own books with it.
 
 **Leases and a rent roll, for a company that keeps rental property (#1631, @benbakhshi).** They are the Property Management part of the Real Estate company type, behind its own switch: choose Real Estate under Settings → Company, then tick **Property Management** under Features. Brokerage is a separate box, and a company can use either or both. A property is a customer and each tenant a sub-customer under it. A lease holds the unit, the term, the rent and its steps, the monthly recoveries and the deposit, and **Set up billing** makes its monthly recurring invoice, which follows the lease: a rent step bills from its day, a first or last part-month is billed by the day unless the lease says otherwise (the form shows both amounts before you save), and a tenant who stays past the end of the term is marked **Holding over** and billed month to month until you enter a move-out date. The **Rent Roll** lists every lease as of any date, by property, with rent per square foot, what tenants owe and the weighted average term left, and exports to CSV.
 
@@ -122,6 +122,8 @@ Release candidate 1 (`v2.34.0-rc.1`) is a pre-release for trying the next versio
 **The AI assistant's profit and loss is for the period you ask about (#1843, @jeremyrnelson).** Its profit and loss and balance sheet added up every account's balance for all time, whatever the question. They are now the Profit & Loss and Balance Sheet reports' own totals, for the dates asked, on your company's basis; the P&L analysis on the Analytics page follows the page's period.
 
 **An API token's "Last used" on a PostgreSQL server outside UTC.** Where the database server's time zone is not UTC, a token's last-used time was stored in the server's local time and read back as UTC, so it showed hours off and was written again on every request the token made, not once every few minutes. It is stored the same way everywhere now. Company files, and servers in UTC, which is how the Docker setup runs, were not affected.
+
+**Windows: the PDF libraries come from MSYS2's UCRT64 set.** The Windows app takes Pango and the libraries under it from MSYS2, which removed Pango from its older MINGW64 set on 2026-12-27, so the build could no longer be made. They now come from the UCRT64 set, built on the same C runtime as the Python the app runs on. GLib stays at 2.90.2. Nothing changes in how a PDF is made or printed.
 
 ### Unreleased
 
